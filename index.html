@@ -3,252 +3,552 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Matchboard</title>
-    <link rel="stylesheet" href="./style.css" />
+    <title>Matchboard - Tactical Whiteboard</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="buttons">
-      <button data-mode="line">Line</button>
-      <button data-mode="regulerArr">Reguler Arrow</button>
-      <button data-mode="dashedArr">Dashed Arrow</button>
-      <button data-mode="zigzagArr">Zig zag Arrow</button>
-      <button data-mode="curveArr">Curve Arrow</button>
-      <div class="buttonsAct">
-        <button id="clearBtn">Clear</button>
-        <button id="undoBtn">Undo</button>
-        <button id="redoBtn">Redo</button>
-        <button style="background-color: royalblue;" id="exportSvgBtn">Export SVG</button>
-        <button style="background-color: royalblue;" id="exportPngBtn">Export PNG</button>
+    <header>
+      <nav>
+        <div class="logo">
+          <img src="./icons/logo.svg" alt="" />
+          <h1>MATCHBOARD</h1>
+          <p>Tactical Whiteboard</p>
+        </div>
+        <div class="navBtns">
+          <button id="clearBtn"><span>Clear</span></button>
+          <button id="undoBtn">
+            <img src="./icons/undo.svg" alt="undo" />
+          </button>
+          <button id="redoBtn">
+            <img src="./icons/redo.svg" alt="redo" />
+          </button>
+          <button id="expSvgBtn">
+            <img src="./icons/download.svg" alt="download as svg" />
+          </button>
+          <button id="expPngBtn">
+            <img src="./icons/export-image.svg" alt="download as png" />
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="mainView">
+      <div class="container">
+        <aside id="toolBar">
+          <button data-tool="move" id="defaultCurcor">
+            <img src="./icons/move.svg" alt="move" />
+          </button>
+          <button data-tool="eraser" id="eraser">
+            <img src="./icons/eraser.svg" alt="eraser.svg" />
+          </button>
+
+          <hr />
+
+          <button data-tool="cone" id="addCone">
+            <img src="./icons/cone.svg" alt=" add cone" />
+          </button>
+          <button data-tool="text" id="addText">
+            <img src="./icons/text.svg" alt=" add text" />
+          </button>
+
+          <hr />
+
+          <button data-tool="regularArr" id="regularArr">
+            <img src="./icons/arrow.svg" alt=" add arrow" />
+          </button>
+          <button data-tool="curveArr" id="curveArr">
+            <img src="./icons/arrow-run.svg" alt=" add arrow" />
+          </button>
+          <button data-tool="dashedLine" id="dashedLine">
+            <img src="./icons/arrow-pass.svg" alt=" add dashed line" />
+          </button>
+          <button data-tool="zigzagLine" id="zigzagLine">
+            <img src="./icons/arrow-press.svg" alt=" add zigzag line" />
+          </button>
+          <button data-tool="regularLine" id="regularLine">
+            <img src="./icons/line.svg" alt=" add regular line" />
+          </button>
+          <button data-tool="linkPlayer" id="linkPlayer">
+            <img src="./icons/link.svg" alt=" link player" />
+          </button>
+          <button data-tool="findPath" id="findPath">
+            <img src="./icons/path-find.svg" alt=" find player Path" />
+          </button>
+
+          <hr />
+
+          <button data-tool="zoomIn" id="zoomIn">
+            <img src="./icons/zoom-in.svg" alt=" zoom in" />
+          </button>
+          <button data-tool="zoomOut" id="zoomOut">
+            <img src="./icons/zoom-out.svg" alt=" zoom out" />
+          </button>
+          <button data-tool="changeTheme" id="changeTheme">
+            <img src="./icons/theme.svg" alt=" changeTheme" />
+          </button>
+        </aside>
+
+        <div class="wrapper">
+          <div class="board">
+            <div class="homeFormation">
+              <h1 style="color: red" id="homeTitle">HOME</h1>
+              <select id="homeSelect" name="homeFormation">
+                <option value="">Select formation</option>
+                <option value="4-4-2">4-4-2</option>
+                <option value="4-3-3">4-3-3</option>
+                <option value="3-5-2">3-5-2</option>
+                <option value="4-5-1">4-5-1</option>
+                <option value="3-4-3">3-4-3</option>
+                <option value="5-3-2">5-3-2</option>
+              </select>
+            </div>
+            <div class="awayFormation">
+              <h1 style="color: royalblue" id="awayTitle">AWAY</h1>
+              <select id="awaySelect" name="awayFormation">
+                <option value="">Select formation</option>
+                <option value="4-4-2">4-4-2</option>
+                <option value="4-3-3">4-3-3</option>
+                <option value="3-5-2">3-5-2</option>
+                <option value="4-5-1">4-5-1</option>
+                <option value="3-4-3">3-4-3</option>
+                <option value="5-3-2">5-3-2</option>
+              </select>
+            </div>
+            <div class="labelsContainer" id="labelsContainer">
+              <!-- <div class="note">
+                <input type="text" name="" id="" placeholder="Note..." />
+              </div> -->
+            </div>
+
+            <svg
+              id="svg"
+              viewBox="0 0 1050 680"
+              width="1050"
+              height="680"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <pattern
+                  id="belangLapangan"
+                  patternUnits="userSpaceOnUse"
+                  height="100%"
+                  width="70"
+                >
+                  <rect height="100%" width="35" fill="#000" opacity="0.1" />
+                </pattern>
+
+                <marker
+                  id="headArr"
+                  viewBox="0 0 10 10"
+                  markerWidth="4"
+                  markerHeight="4"
+                  orient="auto"
+                  refX="8"
+                  refY="5"
+                >
+                  <path fill="#fff" d="M 0 1 L 10 5 L 0 9 z" />
+                </marker>
+                <marker
+                  id="headArrCurve"
+                  viewBox="0 0 10 10"
+                  markerWidth="4"
+                  markerHeight="4"
+                  orient="auto"
+                  refX="8"
+                  refY="5"
+                >
+                  <path fill="#cb8829" d="M 0 1 L 10 5 L 0 9 z" />
+                </marker>
+                <marker
+                  id="headArrGold"
+                  viewBox="0 0 10 10"
+                  markerWidth="4"
+                  markerHeight="4"
+                  orient="auto"
+                  refX="8"
+                  refY="5"
+                >
+                  <path fill="#efa236" d="M 0 1 L 10 5 L 0 9 z" />
+                </marker>
+              </defs>
+
+              <rect
+                id="rumputLapangan"
+                height="100%"
+                width="100%"
+                fill="#24613B"
+              />
+              <rect fill="url(#belangLapangan)" height="100%" width="100%" />
+
+              <g id="garisLapangan">
+                <rect
+                  x="25"
+                  y="30"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="3"
+                  width="95%"
+                  height="92%"
+                />
+                <line
+                  x1="525"
+                  x2="525"
+                  y1="30"
+                  y2="655.6"
+                  stroke="#fff"
+                  stroke-width="3"
+                />
+                <circle
+                  cx="525"
+                  cy="340"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="3"
+                  r="100"
+                />
+                <circle
+                  cx="525"
+                  cy="340"
+                  fill="#fff"
+                  stroke="#fff"
+                  stroke-width="3"
+                  r="6"
+                />
+                <g id="ball" transform="translate(525,340)">
+                  <circle
+                    cx="0"
+                    cy="0"
+                    fill="#fff"
+                    stroke="#000"
+                    stroke-width="2"
+                    r="12"
+                  />
+                  <polygon
+                    fill="#000"
+                    points="0,-5 4.8,-1.5 2.9,4 -2.9,4 -4.8,-1.5 "
+                  />
+
+                  <line
+                    x1="0"
+                    x2="0"
+                    y1="-4"
+                    y2="-10"
+                    stroke="#000"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="9.8"
+                    x2="0"
+                    y1="-2.5"
+                    y2="0"
+                    stroke="#000"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="-9.8"
+                    x2="0"
+                    y1="-2.5"
+                    y2="0"
+                    stroke="#000"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="6"
+                    x2="0"
+                    y1="7"
+                    y2="0"
+                    stroke="#000"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="-6"
+                    x2="0"
+                    y1="7"
+                    y2="0"
+                    stroke="#000"
+                    stroke-width="2"
+                  />
+                </g>
+                <g id="kiri">
+                  <rect
+                    x="25"
+                    y="252.8"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    width="80"
+                    height="160"
+                  />
+                  <rect
+                    x="25"
+                    y="142.8"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    width="190"
+                    height="380"
+                  />
+                  <circle
+                    cx="175"
+                    cy="340"
+                    fill="#fff"
+                    stroke="#fff"
+                    stroke-width="3"
+                    r="3"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    d="M 215 250
+                      Q 295 340 215 400"
+                  />
+                  <line
+                    x1="0"
+                    x2="27"
+                    y1="290"
+                    y2="290"
+                    stroke="#fff"
+                    stroke-width="3"
+                  />
+                  <line
+                    x1="0"
+                    x2="27"
+                    y1="390"
+                    y2="390"
+                    stroke="#fff"
+                    stroke-width="3"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    d="M 45 30
+                      Q 45 50 25 50"
+                  />
+
+                  <path
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    d="M 45 655.6
+                      Q 45 625.6 25 625.6"
+                  />
+                </g>
+                <g id="kanan">
+                  <rect
+                    x="942.5"
+                    y="252.8"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    width="80"
+                    height="160"
+                  />
+                  <rect
+                    x="832.5"
+                    y="142.8"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    width="190"
+                    height="380"
+                  />
+                  <circle
+                    cx="875"
+                    cy="340"
+                    fill="#fff"
+                    stroke="#fff"
+                    stroke-width="3"
+                    r="3"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    d="M 832.5 250
+                      Q 757.5 340 832.5 400"
+                  />
+                  <line
+                    x1="1022.5"
+                    x2="1050"
+                    y1="290"
+                    y2="290"
+                    stroke="#fff"
+                    stroke-width="3"
+                  />
+                  <line
+                    x1="1022.5"
+                    x2="1050"
+                    y1="390"
+                    y2="390"
+                    stroke="#fff"
+                    stroke-width="3"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    d="M 1002.5 30
+                      Q 1002.5 50 1022.5 50"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    d="M 1002.5 655.6
+                      Q 1002.5 625.6 1022.5 625.6"
+                  />
+                </g>
+              </g>
+              <g id="markerContainer"></g>
+              <g id="playersContainer"></g>
+              <g id="conesContainer"></g>
+            </svg>
+            <div class="zoomControls">
+              <button id="boardZoomIn" title="Zoom In">+</button>
+              <button id="boardZoomOut" title="Zoom Out">-</button>
+              <button id="boardResetZoom" title="Reset Zoom">&#9633;</button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-
-    <div class="selectFormation">
-      <div class="home">
-        <label for="homeSelect">Home :</label>
-        <select id="homeSelect">
-          <option value="">-- SELECT HOME FORMATION --</option>
-          <option value="4-4-2">4-4-2</option>
-          <option value="4-3-3">4-3-3</option>
-          <option value="3-5-2">3-5-2</option>
-          <option value="4-5-1">4-5-1</option>
-          <option value="3-4-3">3-4-3</option>
-          <option value="5-3-2">5-3-2</option>
-        </select>
-      </div>
-      <div class="away">
-        <label for="awaySelect">Away :</label>
-        <select id="awaySelect">
-          <option value="">-- SELECT AWAY FORMATION --</option>
-          <option value="4-4-2">4-4-2</option>
-          <option value="4-3-3">4-3-3</option>
-          <option value="3-5-2">3-5-2</option>
-          <option value="4-5-1">4-5-1</option>
-          <option value="3-4-3">3-4-3</option>
-          <option value="5-3-2">5-3-2</option>
-        </select>
-      </div>
-    </div>
-
-    <svg
-      id="svg"
-      viewBox="0 0 1050 680"
-      width="1050"
-      height="680"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <rect fill="#0B4C23" height="100%" width="100%" />
-
-      <g id="lapangan">
-        <defs>
-          <pattern
-            id="belangLapangan"
-            patternUnits="userSpaceOnUse"
-            width="100"
-            height="100%"
-          >
-            <rect width="50" height="100%" fill="#000" opacity="0.1" />
-          </pattern>
-          <pattern
-            id="grid"
-            patternUnits="userSpaceOnUse"
-            width="10"
-            height="10"
-          >
-            <rect
-              width="10"
-              height="10"
-              fill="none"
-              stroke="#fff"
-              stroke-width="0.4"
-              opacity="0.2"
+      <aside class="sideBar">
+        <div class="sidebarElement">
+          <h1>PICTH COLOR</h1>
+          <div class="colorOpt">
+            <button
+              data-for="warnaLapangan"
+              class="selectColorBtn"
+              data-color="#24613B"
+            ></button>
+            <button
+              data-for="warnaLapangan"
+              class="selectColorBtn"
+              data-color="brown"
+            ></button>
+            <button
+              data-for="warnaLapangan"
+              class="selectColorBtn"
+              data-color="indigo"
+            ></button>
+          </div>
+          <div class="inputColor">
+            <input
+              data-for="warnaLapangan"
+              type="color"
+              name="color"
+              id="inputColor"
+              value="#24613B"
             />
-          </pattern>
-
-          <marker
-            id="arrHead"
-            viewbox=" 0 0 10 10"
-            markerWidth="5"
-            markerHeight="5"
-            orient="auto"
-            refX="8"
-            refY="5"
-          >
-            <path
-              d="
-            M 0 1
-            L 10 5
-            L 0 9
-            z
-            "
-              fill="#fff"
-            />
-          </marker>
-        </defs>
-
-        <rect height="100%" width="100%" fill="url(#belangLapangan)" />
-        <!-- <rect height="100%" width="100%" fill="url(#grid)" /> -->
-
-        <g class="garisLapangan">
-          <rect
-            x="25"
-            y="50"
-            height="85%"
-            width="95%"
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-          />
-          <line
-            x1="525"
-            x2="525"
-            y1="50"
-            y2="630"
-            stroke="#fff"
-            stroke-width="3"
-          />
-          <circle
-            cx="525"
-            cy="350"
-            r="80"
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-          />
-          <circle
-            cx="525"
-            cy="350"
-            r="5"
-            fill="#fff"
-            stroke="#fff"
-            stroke-width="3"
-          />
-          <g id="ball" transform="translate(525, 350)">
-            <circle
-              cx="0"
-              cy="0"
-              r="12"
-              fill="#fff"
-              stroke="#000"
-              stroke-width="1.8"
-            />
-
-            <polygon
-              fill="#000"
-              points="0,-5.5 5.23,-1.7 3.23,4.45 -3.23,4.45 -5.23,-1.7"
-            />
-
-            <g stroke="#000" stroke-width="1.2">
-              <line x1="0" y1="-5.5" x2="0" y2="-11.5" />
-              <line x1="5.23" y1="-1.7" x2="10.94" y2="-3.55" />
-              <line x1="3.23" y1="4.45" x2="6.76" y2="9.3" />
-              <line x1="-3.23" y1="4.45" x2="-6.76" y2="9.3" />
-              <line x1="-5.23" y1="-1.7" x2="-10.94" y2="-3.55" />
-            </g>
-          </g>
-
-          <rect
-            x="25"
-            y="270"
-            height="170"
-            width="90"
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-          />
-          <circle
-            cx="160"
-            cy="350"
-            r="3"
-            fill="#fff"
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-          />
-          <rect
-            x="25"
-            y="175"
-            height="350"
-            width="200"
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-          />
-          <circle
-            cx="885"
-            cy="350"
-            r="3"
-            stroke="#fff"
-            stroke-width="3"
-            fill="#fff"
-          />
-
-          <path
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-            d="M 25 70 A 20 20 0 0 0 45 50"
-          />
-          <path
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-            d="M 45 628 A 20 20 0 0 0 25 608"
-          />
-          <path
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-            d="M 1022.5 70 A 20 20 0 0 1 1000 50"
-          />
-          <path
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-            d="M 1022.5 608 A 20 20 0 0 0 1002.5 628 "
-          />
-          <rect
-            x="932"
-            y="270"
-            height="170"
-            width="90"
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-          />
-          <rect
-            x="822"
-            y="175"
-            height="350"
-            width="200"
-            stroke="#fff"
-            stroke-width="3"
-            fill="none"
-          />
-        </g>
-      </g>
-      <g id="marker" height="100%" width="100%"></g>
-      <g id="players" height="100%" width="100%"></g>
-    </svg>
+          </div>
+        </div>
+        <div class="sidebarElement">
+          <h1>SQUAD COLOR</h1>
+          <div class="colorOpt">
+            <button
+              data-for="warnaHome"
+              class="selectColorBtn"
+              data-color="red"
+            ></button>
+            <button
+              data-for="warnaHome"
+              class="selectColorBtn"
+              data-color="yellow"
+            ></button>
+            <button
+              data-for="warnaHome"
+              class="selectColorBtn"
+              data-color="purple"
+            ></button>
+          </div>
+        </div>
+        <div class="sidebarElement">
+          <h1>AWAY COLOR</h1>
+          <div class="colorOpt">
+            <button
+              data-for="warnaAway"
+              class="selectColorBtn"
+              data-color="blue"
+            ></button>
+            <button
+              data-for="warnaAway"
+              class="selectColorBtn"
+              data-color="pink"
+            ></button>
+            <button
+              data-for="warnaAway"
+              class="selectColorBtn"
+              data-color="lime"
+            ></button>
+          </div>
+        </div>
+        <div class="sidebarElement">
+          <h1>GOALKEEPER COLOR</h1>
+          <div class="colorOpt">
+            <button
+              data-for="warnaGk"
+              class="selectColorBtn"
+              data-color="#cb8829"
+            ></button>
+            <button
+              data-for="warnaGk"
+              class="selectColorBtn"
+              data-color="#22c55e"
+            ></button>
+            <button
+              data-for="warnaGk"
+              class="selectColorBtn"
+              data-color="#38bdf8"
+            ></button>
+          </div>
+        </div>
+        <div class="sidebarElement">
+          <h1>TEAM ROASTER</h1>
+          <div class="chooseTeam">
+            <button id="rosterHomeBtn" class="active">HOME</button>
+            <button id="rosterAwayBtn">AWAY</button>
+          </div>
+          <div class="inputsPlayersData" id="inputsPlayersData">
+            <p class="rosterEmpty">No players yet. Pick a formation above.</p>
+          </div>
+        </div>
+        <div class="sidebarElement">
+          <h1>SELECTION</h1>
+          <span id="noContectSelect">
+            <p>Nothing Selected. Click a marker on pitch</p>
+          </span>
+          <div id="contentSelect">
+            <div id="selectionFields"></div>
+            <button id="removeSelectedBtn">Remove Maker</button>
+          </div>
+        </div>
+        <div class="sidebarElement">
+          <h1>BOARD STATS</h1>
+          <div class="statsContainer">
+            <div class="statContent">
+              <p>Home Player</p>
+              <p id="statHome">0</p>
+            </div>
+            <div class="statContent">
+              <p>Away Player</p>
+              <p id="statAway">0</p>
+            </div>
+            <div class="statContent">
+              <p>Arrows drawn</p>
+              <p id="statArrows">0</p>
+            </div>
+            <div class="statContent">
+              <p>Cones</p>
+              <p id="statCones">0</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <h1 id="footerText">Tool : None - pick a tool to begin</h1>
+    </footer>
     <script src="./script.js"></script>
   </body>
 </html>
